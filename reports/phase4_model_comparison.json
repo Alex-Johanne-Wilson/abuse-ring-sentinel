@@ -1,0 +1,277 @@
+{
+  "dataset_scale": {
+    "total_transactions": 25000,
+    "test_set_size": 5000,
+    "test_fraud_count": 157,
+    "test_legit_count": 4843
+  },
+  "model_a_baseline": {
+    "optimal_threshold": 0.6399999999999999,
+    "metrics": {
+      "split_name": "Held-Out Test",
+      "sample_count": 5000,
+      "fraud_count": 157,
+      "legit_count": 4843,
+      "threshold": 0.6399999999999999,
+      "precision": 0.4386792452830189,
+      "recall": 0.5923566878980892,
+      "f1_score": 0.5040650406504065,
+      "roc_auc": 0.9607970529400236,
+      "pr_auc": 0.5915332545732288,
+      "false_positive_rate": 0.024571546562048317,
+      "confusion_matrix": {
+        "TN": 4724,
+        "FP": 119,
+        "FN": 64,
+        "TP": 93
+      },
+      "financial_impact": {
+        "total_fraud_volume_inr": 794508.53,
+        "fraud_detected_volume_inr": 612167.98,
+        "fraud_missed_volume_inr": 182340.55,
+        "fraud_detection_rate_by_value": 0.7704989397562478,
+        "total_legit_volume_inr": 11747937.75,
+        "legit_incorrectly_held_volume_inr": 303587.11999999994,
+        "operational_review_cost_inr": 17850.0,
+        "customer_friction_cost_inr": 4553.8067999999985,
+        "total_false_positive_cost_inr": 22403.8068,
+        "net_financial_benefit_inr": 589764.1732
+      }
+    }
+  },
+  "model_b_network_aware": {
+    "optimal_threshold": 0.58,
+    "metrics": {
+      "split_name": "Held-Out Test (Network-Aware)",
+      "sample_count": 5000,
+      "fraud_count": 157,
+      "legit_count": 4843,
+      "threshold": 0.58,
+      "precision": 0.8100558659217877,
+      "recall": 0.9235668789808917,
+      "f1_score": 0.8630952380952381,
+      "roc_auc": 0.9982915784946689,
+      "pr_auc": 0.9569523671149948,
+      "false_positive_rate": 0.007020441874870948,
+      "confusion_matrix": {
+        "TN": 4809,
+        "FP": 34,
+        "FN": 12,
+        "TP": 145
+      },
+      "financial_impact": {
+        "total_fraud_volume_inr": 794508.53,
+        "fraud_detected_volume_inr": 775917.53,
+        "fraud_missed_volume_inr": 18591.0,
+        "fraud_detection_rate_by_value": 0.9766006288066335,
+        "total_legit_volume_inr": 11747937.75,
+        "legit_incorrectly_held_volume_inr": 94842.99999999999,
+        "operational_review_cost_inr": 5100.0,
+        "customer_friction_cost_inr": 1422.6449999999998,
+        "total_false_positive_cost_inr": 6522.6449999999995,
+        "net_financial_benefit_inr": 769394.885
+      }
+    }
+  },
+  "per_archetype_comparison": {
+    "shared_device_ring": {
+      "total": 16,
+      "baseline_caught": 9,
+      "baseline_recall": 0.5625,
+      "network_caught": 15,
+      "network_recall": 0.9375,
+      "recall_gain_pct": 37.5
+    },
+    "shared_ip_ring": {
+      "total": 39,
+      "baseline_caught": 14,
+      "baseline_recall": 0.358974358974359,
+      "network_caught": 33,
+      "network_recall": 0.8461538461538461,
+      "recall_gain_pct": 48.717948717948715
+    },
+    "beneficiary_centered_ring": {
+      "total": 20,
+      "baseline_caught": 12,
+      "baseline_recall": 0.6,
+      "network_caught": 20,
+      "network_recall": 1.0,
+      "recall_gain_pct": 40.0
+    },
+    "coordinated_burst_ring": {
+      "total": 33,
+      "baseline_caught": 25,
+      "baseline_recall": 0.7575757575757576,
+      "network_caught": 28,
+      "network_recall": 0.8484848484848485,
+      "recall_gain_pct": 9.090909090909093
+    },
+    "risky_expansion_ring": {
+      "total": 40,
+      "baseline_caught": 27,
+      "baseline_recall": 0.675,
+      "network_caught": 40,
+      "network_recall": 1.0,
+      "recall_gain_pct": 32.49999999999999
+    },
+    "individual_fraud": {
+      "total": 9,
+      "baseline_caught": 6,
+      "baseline_recall": 0.6666666666666666,
+      "network_caught": 9,
+      "network_recall": 1.0,
+      "recall_gain_pct": 33.333333333333336
+    }
+  },
+  "ring_coverage_comparison": {
+    "total_test_rings": 9,
+    "baseline_rings_caught": 7,
+    "network_rings_caught": 9
+  },
+  "lookalike_comparison": {
+    "family_shared_device": {
+      "total": 249,
+      "baseline_fps": 7,
+      "baseline_fpr": 0.028112449799196786,
+      "network_fps": 8,
+      "network_fpr": 0.0321285140562249,
+      "fpr_change_pct": 0.401606425702811
+    },
+    "corporate_shared_ip": {
+      "total": 262,
+      "baseline_fps": 1,
+      "baseline_fpr": 0.003816793893129771,
+      "network_fps": 0,
+      "network_fpr": 0.0,
+      "fpr_change_pct": -0.38167938931297707
+    },
+    "cyber_cafe_shared_ip": {
+      "total": 67,
+      "baseline_fps": 0,
+      "baseline_fpr": 0.0,
+      "network_fps": 0,
+      "network_fpr": 0.0,
+      "fpr_change_pct": 0.0
+    },
+    "standard_independent": {
+      "total": 4265,
+      "baseline_fps": 111,
+      "baseline_fpr": 0.026025791324736224,
+      "network_fps": 26,
+      "network_fpr": 0.0060961313012895665,
+      "fpr_change_pct": -1.9929660023446656
+    }
+  },
+  "top_features": {
+    "top_overall": [
+      {
+        "feature": "net_ip_txn_velocity_1h",
+        "importance": 0.19182410836219788
+      },
+      {
+        "feature": "net_cluster_txn_velocity_15m",
+        "importance": 0.10450846701860428
+      },
+      {
+        "feature": "net_beneficiary_inflow_sum_24h",
+        "importance": 0.0581466369330883
+      },
+      {
+        "feature": "net_beneficiary_txn_count_hist",
+        "importance": 0.05176675692200661
+      },
+      {
+        "feature": "net_cluster_txn_velocity_1h",
+        "importance": 0.0491131991147995
+      },
+      {
+        "feature": "net_ip_txn_velocity_24h",
+        "importance": 0.04299608990550041
+      },
+      {
+        "feature": "net_user_shared_ip_peers",
+        "importance": 0.03689504414796829
+      },
+      {
+        "feature": "user_time_since_prev_txn_sec",
+        "importance": 0.03572981432080269
+      },
+      {
+        "feature": "net_user_max_subgraph_degree",
+        "importance": 0.026740578934550285
+      },
+      {
+        "feature": "net_device_txn_velocity_24h",
+        "importance": 0.02660021185874939
+      }
+    ],
+    "top_network": [
+      {
+        "feature": "net_ip_txn_velocity_1h",
+        "importance": 0.19182410836219788
+      },
+      {
+        "feature": "net_cluster_txn_velocity_15m",
+        "importance": 0.10450846701860428
+      },
+      {
+        "feature": "net_beneficiary_inflow_sum_24h",
+        "importance": 0.0581466369330883
+      },
+      {
+        "feature": "net_beneficiary_txn_count_hist",
+        "importance": 0.05176675692200661
+      },
+      {
+        "feature": "net_cluster_txn_velocity_1h",
+        "importance": 0.0491131991147995
+      },
+      {
+        "feature": "net_ip_txn_velocity_24h",
+        "importance": 0.04299608990550041
+      },
+      {
+        "feature": "net_user_shared_ip_peers",
+        "importance": 0.03689504414796829
+      },
+      {
+        "feature": "net_user_max_subgraph_degree",
+        "importance": 0.026740578934550285
+      }
+    ],
+    "top_baseline": [
+      {
+        "feature": "user_time_since_prev_txn_sec",
+        "importance": 0.03572981432080269
+      },
+      {
+        "feature": "is_p2p",
+        "importance": 0.019264964386820793
+      },
+      {
+        "feature": "payment_method_NET_BANKING",
+        "importance": 0.013096249662339687
+      },
+      {
+        "feature": "payment_method_DEBIT_CARD",
+        "importance": 0.013043921440839767
+      },
+      {
+        "feature": "user_txn_velocity_1h",
+        "importance": 0.012669969350099564
+      },
+      {
+        "feature": "amount_to_avg_ratio",
+        "importance": 0.012067503295838833
+      },
+      {
+        "feature": "user_risk_score_prior",
+        "importance": 0.011753002181649208
+      },
+      {
+        "feature": "loc_Bengaluru",
+        "importance": 0.008939797058701515
+      }
+    ]
+  }
+}
