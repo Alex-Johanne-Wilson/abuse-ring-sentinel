@@ -16,39 +16,49 @@ import ErrorAlert from '../components/ErrorAlert';
 import EmptyState from '../components/EmptyState';
 import ResultPanel from '../components/ResultPanel';
 
-// Mock API service
 vi.mock('../services/api', () => ({
   getHealth: vi.fn(() => Promise.resolve({ data: { status: 'healthy' } })),
   getModelInfo: vi.fn(() =>
     Promise.resolve({
       data: {
-        model: 'Sentinel-XGB-Network-v1',
-        engine_version: '1.0.0',
-        features: 15,
+        model: 'network_aware_xgboost',
+        engine_version: '1.0',
+        features: 55,
       },
     })
   ),
   scoreTransaction: vi.fn(() => Promise.resolve({ data: {} })),
 }));
 
-// Mock animations for deterministic DOM tests
 vi.mock('../utils/animations', () => ({
   animateStatusIndicator: vi.fn(),
   animateRiskScore: vi.fn((el, score) => {
     if (el) el.textContent = String(score);
   }),
+  animateRiskGauge: vi.fn(),
   animatePanelIn: vi.fn(),
   animateNodePulse: vi.fn(),
+  animateDataParticle: vi.fn(),
   animateLoadingSpinner: vi.fn(),
+  animateStaggerIn: vi.fn(),
+  animateEvidenceStagger: vi.fn(),
+  createInvestigationTimeline: vi.fn(),
+  animateSectionReveal: vi.fn(),
+  animateNetworkBuild: vi.fn(),
+  animateFieldUpdate: vi.fn(),
+  animateLatency: vi.fn((el, val) => { if (el) el.textContent = val; }),
+  animateTextReveal: vi.fn(),
+  animateScanLine: vi.fn(),
   prefersReducedMotion: vi.fn(() => false),
+  animate: vi.fn(),
 }));
-
 
 describe('Header Component', () => {
   it('renders title and subtitle', () => {
     render(<Header />);
-    expect(screen.getByText(/AI Risk Manager – Abuse‑Ring Sentinel/i)).toBeDefined();
-    expect(screen.getByText(/fraud‑risk intelligence/i)).toBeDefined();
+    expect(screen.getAllByText(/ABUSE-RING/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/SENTINEL/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Fraud Intelligence Console/i)).toBeDefined();
   });
 });
 
@@ -59,18 +69,21 @@ describe('SystemStatus Component', () => {
   });
 });
 
-
 describe('DecisionBanner Component', () => {
   it('renders risk level and recommended action badges correctly', () => {
     render(<DecisionBanner riskLevel="HIGH" action="HOLD" />);
-    expect(screen.getByText(/Risk Level: HIGH/i)).toBeDefined();
-    expect(screen.getByText(/Action: HOLD/i)).toBeDefined();
+    expect(screen.getByText('HIGH')).toBeDefined();
+    expect(screen.getByText('HOLD')).toBeDefined();
+    expect(screen.getByLabelText(/Risk Level: HIGH/i)).toBeDefined();
+    expect(screen.getByLabelText(/Action: HOLD/i)).toBeDefined();
   });
 
   it('renders low risk allow badges correctly', () => {
     render(<DecisionBanner riskLevel="LOW" action="ALLOW" />);
-    expect(screen.getByText(/Risk Level: LOW/i)).toBeDefined();
-    expect(screen.getByText(/Action: ALLOW/i)).toBeDefined();
+    expect(screen.getByText('LOW')).toBeDefined();
+    expect(screen.getByText('ALLOW')).toBeDefined();
+    expect(screen.getByLabelText(/Risk Level: LOW/i)).toBeDefined();
+    expect(screen.getByLabelText(/Action: ALLOW/i)).toBeDefined();
   });
 });
 
@@ -85,20 +98,20 @@ describe('RiskScore Component', () => {
 describe('NetworkVisualization Component', () => {
   it('renders topology nodes and links', () => {
     const { container } = render(
-      <NetworkVisualization evidence={{ ip_sharing_count: 5, device_velocity: 8 }} />
+      <NetworkVisualization evidence={{ ip_unique_users: 5, device_velocity_1h: 8 }} />
     );
-    expect(screen.getByText('User')).toBeDefined();
+    expect(screen.getByText('USER')).toBeDefined();
     expect(screen.getByText('IP')).toBeDefined();
-    expect(screen.getByText('Device')).toBeDefined();
+    expect(screen.getByText('DEVICE')).toBeDefined();
     expect(container.querySelector('svg')).toBeDefined();
   });
 });
 
 describe('NetworkSignals Component', () => {
   it('renders all key signals', () => {
-    render(<NetworkSignals signals={['IP_COLLUSION_BURST', 'DEVICE_SHARING_ANOMALY']} />);
-    expect(screen.getByText('IP_COLLUSION_BURST')).toBeDefined();
-    expect(screen.getByText('DEVICE_SHARING_ANOMALY')).toBeDefined();
+    render(<NetworkSignals signals={['IP collusion burst: 5 accounts', 'DEVICE_SHARING_ANOMALY: 3 users']} />);
+    expect(screen.getByText(/IP collusion burst/i)).toBeDefined();
+    expect(screen.getByText(/DEVICE_SHARING_ANOMALY/i)).toBeDefined();
   });
 
   it('returns null when signals are empty', () => {
@@ -109,17 +122,19 @@ describe('NetworkSignals Component', () => {
 
 describe('EvidencePanel Component', () => {
   it('renders formatted evidence JSON', () => {
-    render(<EvidencePanel evidence={{ degree: 4, cluster_risk: 0.92 }} />);
+    render(<EvidencePanel evidence={{ direct_peers_count: 4, neighbor_max_prior_risk: 0.92 }} />);
     expect(screen.getByText(/Network & Behavioral Evidence/i)).toBeDefined();
-    expect(screen.getByText(/cluster_risk/i)).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: /Network/i }));
+    expect(screen.getByText(/Neighbor Max Prior Risk/i)).toBeDefined();
   });
 });
 
 describe('ExplanationPanel Component', () => {
   it('renders text explanation', () => {
     render(<ExplanationPanel explanation="High velocity coordinated network ring detected." />);
-    expect(screen.getByText(/AI Sentinel Investigation Summary/i)).toBeDefined();
+    expect(screen.getByText(/AI Investigator Briefing/i)).toBeDefined();
     expect(screen.getByText(/High velocity coordinated network ring detected/i)).toBeDefined();
+    expect(screen.getByText(/does not determine or alter/i)).toBeDefined();
   });
 });
 
@@ -130,7 +145,6 @@ describe('AuditPanel Component', () => {
     expect(toggleBtn).toBeDefined();
     expect(screen.queryByText(/TX-999/)).toBeNull();
 
-    // Click to expand
     fireEvent.click(toggleBtn);
     expect(screen.getByText(/TX-999/)).toBeDefined();
   });
@@ -147,8 +161,9 @@ describe('ErrorAlert Component', () => {
 describe('EmptyState Component', () => {
   it('renders empty state instructions', () => {
     render(<EmptyState />);
-    expect(screen.getByText(/Fraud‑Risk Intelligence Dashboard/i)).toBeDefined();
-    expect(screen.getByText(/Analyze Transaction/i)).toBeDefined();
+    expect(screen.getAllByText(/SENTINEL/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/READY/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/network-aware risk analysis/i)).toBeDefined();
   });
 });
 
@@ -161,8 +176,8 @@ describe('ResultPanel Component', () => {
       recommended_action: 'HOLD',
       model_probability: 0.925,
       confidence: 0.96,
-      key_signals: ['RING_COORDINATION'],
-      evidence: { ip_overlap: 12 },
+      key_signals: ['RING_COORDINATION: active cluster'],
+      evidence: { ip_unique_users: 12 },
       guardrail: 'Immediate block triggered by high-degree fraud cluster',
       explanation: 'Coordinated ring activity detected across multiple accounts.',
       engine_version: '1.0.0',

@@ -1,4 +1,614 @@
-/* src/index.css */
+/* =========================================================
+   ABUSE-RING SENTINEL — Cyber Fraud Intelligence Platform
+   SOC Command Center Design System
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #040813;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.45);
+    color: #ffffff;
+  }
+}
+
+/* =========================================================
+   COMPONENTS
+   ========================================================= */
+
+@layer components {
+
+  /* -------------------------------------------------------
+     Scroll Reveal
+     ------------------------------------------------------- */
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* -------------------------------------------------------
+     Section Markers
+     ------------------------------------------------------- */
+
+  .section-marker {
+    @apply flex items-center gap-3 mb-4;
+  }
+
+  .section-marker-line {
+    @apply h-px flex-1 bg-gradient-to-r from-indigo-500/50 via-cyan-500/30 to-transparent;
+  }
+
+  .section-marker-text {
+    @apply text-[10px] uppercase tracking-[0.25em] font-bold text-indigo-400;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* -------------------------------------------------------
+     Console Panels
+     ------------------------------------------------------- */
+
+  .console-panel {
+    @apply rounded-2xl border border-indigo-500/20 bg-[#070d1d]/85 backdrop-blur-xl p-5 sm:p-7;
+    box-shadow:
+      0 10px 36px -8px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(99, 102, 241, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .console-panel:hover {
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow:
+      0 12px 40px -8px rgba(0, 0, 0, 0.8),
+      0 0 24px -6px rgba(99, 102, 241, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .console-panel-header {
+    @apply flex items-center gap-2.5 pb-4 mb-5 border-b border-indigo-500/15;
+  }
+
+  .console-dot {
+    @apply w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.9)];
+    animation: pulse-soft 2.2s ease-in-out infinite;
+  }
+
+  .console-title {
+    @apply text-sm font-black tracking-[0.16em] uppercase text-gray-100;
+  }
+
+  /* -------------------------------------------------------
+     Glass Cards & Sub-Panels
+     ------------------------------------------------------- */
+
+  .glass-card {
+    @apply bg-slate-900/60 backdrop-blur-md rounded-xl border border-indigo-500/20 shadow-lg transition-all duration-200;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.2);
+  }
+
+  .glass-card-subtle {
+    @apply bg-slate-950/60 backdrop-blur-md rounded-xl border border-indigo-500/15 shadow-inner;
+  }
+
+  /* -------------------------------------------------------
+     Command Strip & Telemetry
+     ------------------------------------------------------- */
+
+  .command-strip {
+    @apply relative;
+  }
+
+  .command-cell {
+    @apply px-3.5 py-3 rounded-xl border border-indigo-500/20 bg-slate-950/70 backdrop-blur-md transition-all duration-200;
+    box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .command-cell:hover {
+    border-color: rgba(6, 182, 212, 0.5);
+    background: rgba(10, 19, 38, 0.9);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px -4px rgba(6, 182, 212, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* -------------------------------------------------------
+     Demo Case Investigation Modes
+     ------------------------------------------------------- */
+
+  .case-pill {
+    @apply px-3.5 py-2 rounded-xl text-[11px] font-semibold border border-indigo-500/20 bg-slate-950/80 text-gray-400 transition-all duration-200 flex items-center justify-between gap-2;
+  }
+
+  .case-pill:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+    color: #f1f5f9;
+    background: rgba(15, 23, 42, 0.9);
+    transform: translateY(-1px);
+  }
+
+  .case-pill-active {
+    @apply border-cyan-400/60 bg-gradient-to-r from-indigo-950/90 to-slate-950 text-cyan-300;
+    box-shadow: 0 0 20px -4px rgba(6, 182, 212, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* -------------------------------------------------------
+     Terminal Inputs
+     ------------------------------------------------------- */
+
+  .sentinel-input {
+    @apply bg-[#030712] border border-indigo-500/25 rounded-lg w-full px-3 py-2 text-xs font-mono text-gray-100 placeholder-gray-600 outline-none transition-all duration-200;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .sentinel-input:focus {
+    border-color: rgba(6, 182, 212, 0.8);
+    background: #060e22;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .input-label {
+    @apply text-[9px] uppercase tracking-wider text-gray-400 font-semibold block mb-1;
+  }
+
+  .section-label {
+    @apply text-[10px] uppercase tracking-[0.16em] font-bold text-indigo-300 flex items-center gap-2 mb-3.5;
+  }
+
+  .section-label::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r from-indigo-500/40 via-cyan-500/20 to-transparent;
+  }
+
+  /* -------------------------------------------------------
+     Analyze CTA Action Button
+     ------------------------------------------------------- */
+
+  .analyze-cta {
+    @apply relative w-full mt-4 py-4 px-5 rounded-xl font-black text-xs uppercase tracking-[0.18em] bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-600 text-white overflow-hidden transition-all duration-300 hover:brightness-110 active:translate-y-0 disabled:opacity-75 disabled:cursor-wait;
+    box-shadow: 0 0 28px -4px rgba(99, 102, 241, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .analyze-cta:hover {
+    box-shadow: 0 0 36px -2px rgba(6, 182, 212, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .analyze-cta-loading {
+    @apply bg-gradient-to-r from-indigo-950 via-slate-900 to-cyan-950 border border-cyan-500/40 cursor-wait;
+    box-shadow: 0 0 24px -4px rgba(6, 182, 212, 0.4);
+  }
+
+  .analyze-scan-line {
+    @apply absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300/30 to-transparent pointer-events-none;
+  }
+
+  /* -------------------------------------------------------
+     Result Intelligence
+     ------------------------------------------------------- */
+
+  .result-intelligence {
+    @apply space-y-6;
+  }
+
+  .analysis-complete-banner {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl border border-emerald-500/35 bg-gradient-to-r from-emerald-950/60 to-slate-950/80;
+    box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.25);
+  }
+
+  .analysis-complete-dot {
+    @apply w-2 h-2 rounded-full bg-emerald-400;
+    animation: pulse-soft 2.2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
+  }
+
+  .metric-cell {
+    @apply px-3.5 py-3 rounded-xl border border-indigo-500/20 bg-slate-950/70 backdrop-blur-md transition-all duration-200;
+  }
+
+  .metric-cell:hover {
+    border-color: rgba(99, 102, 241, 0.45);
+    background: rgba(15, 23, 42, 0.85);
+  }
+
+  .metric-label {
+    @apply text-[9px] uppercase tracking-wider text-gray-400 font-semibold;
+  }
+
+  .metric-value {
+    @apply text-sm font-bold text-gray-100 mt-0.5 truncate;
+  }
+
+  /* -------------------------------------------------------
+     Risk Gauge
+     ------------------------------------------------------- */
+
+  .risk-gauge-panel {
+    @apply p-6 rounded-2xl border border-indigo-500/20 bg-slate-950/80 text-center transition-all duration-300;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+  }
+
+  .risk-gauge-panel:hover {
+    border-color: rgba(99, 102, 241, 0.45);
+  }
+
+  /* -------------------------------------------------------
+     Network Graph
+     ------------------------------------------------------- */
+
+  .network-intel-panel {
+    @apply p-5 sm:p-6 rounded-2xl border border-indigo-500/25 bg-[#070e20]/90 backdrop-blur-xl;
+    box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+  }
+
+  .network-tooltip {
+    @apply absolute -top-2 z-10 px-3.5 py-2 rounded-xl border border-cyan-400/40 bg-slate-950/95 backdrop-blur-md shadow-2xl;
+    transform: translateX(-50%) translateY(-100%);
+  }
+
+  .node-detail-panel {
+    @apply mt-4 p-4 rounded-xl border border-indigo-500/30 bg-indigo-950/30 backdrop-blur-md;
+  }
+
+  /* -------------------------------------------------------
+     Signals
+     ------------------------------------------------------- */
+
+  .signals-panel {
+    @apply p-5 rounded-2xl border border-indigo-500/20 bg-slate-950/80;
+  }
+
+  .signal-card {
+    @apply p-3.5 rounded-xl border border-indigo-500/20 bg-slate-900/60 transition-all duration-200;
+  }
+
+  .signal-card:hover {
+    border-color: rgba(6, 182, 212, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px -4px rgba(6, 182, 212, 0.2);
+  }
+
+  .signal-category {
+    @apply text-[9px] font-bold text-cyan-400 tracking-wider;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .signal-title {
+    @apply text-xs font-bold text-gray-100 mt-1 uppercase tracking-wide;
+  }
+
+  .signal-value {
+    @apply text-[11px] text-gray-400 mt-0.5 leading-snug break-words font-mono;
+  }
+
+  /* -------------------------------------------------------
+     Explanation
+     ------------------------------------------------------- */
+
+  .explanation-panel {
+    @apply p-5 sm:p-6 rounded-2xl border border-indigo-500/20 bg-slate-950/80;
+  }
+
+  .explanation-body {
+    @apply bg-[#030712] p-4 sm:p-5 rounded-xl text-sm text-gray-200 border border-indigo-500/20 leading-relaxed shadow-inner;
+  }
+
+  .explanation-disclaimer {
+    @apply mt-3 text-[10px] text-gray-500 italic border-l-2 border-indigo-500/40 pl-3;
+  }
+
+  /* -------------------------------------------------------
+     Audit
+     ------------------------------------------------------- */
+
+  .audit-panel {
+    @apply p-5 rounded-2xl border border-indigo-500/20 bg-slate-950/80;
+  }
+
+  .audit-panel-toggle {
+    @apply flex items-center justify-between w-full text-[10px] uppercase tracking-wider font-semibold text-gray-400 transition-colors;
+  }
+
+  .audit-panel-toggle:hover {
+    color: #f1f5f9;
+  }
+
+  .audit-code {
+    @apply bg-[#030712] p-4 rounded-xl overflow-x-auto text-xs text-emerald-400 border border-indigo-500/20 max-h-72 overflow-y-auto break-words max-w-full;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .copy-json-btn {
+    @apply text-[10px] uppercase tracking-wider font-bold text-cyan-400 px-3 py-1.5 rounded-lg border border-cyan-500/30 bg-cyan-950/30 hover:bg-cyan-900/40 transition-colors;
+  }
+
+  .copy-json-btn:hover {
+    color: #a5f3fc;
+  }
+
+  /* -------------------------------------------------------
+     Guardrail
+     ------------------------------------------------------- */
+
+  .guardrail-banner {
+    @apply p-4 border-l-4 border-cyan-400 bg-gradient-to-r from-cyan-950/60 to-slate-950 rounded-r-xl text-sm text-cyan-200 shadow-md;
+  }
+}
+
+/* =========================================================
+   CUSTOM UTILITIES
+   ========================================================= */
+
+@layer utilities {
+
+  .text-glow-green {
+    text-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+  }
+
+  .text-glow-amber {
+    text-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
+  }
+
+  .text-glow-indigo {
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.6), 0 0 40px rgba(6, 182, 212, 0.3);
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 8, 19, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.7);
+}
+
+/* =========================================================
+   AMBIENT BACKGROUND GRID
+   ========================================================= */
+
+.ambient-grid {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 700px 500px at 20% 40%,
+      rgba(99, 102, 241, 0.12),
+      transparent),
+    radial-gradient(ellipse 600px 400px at 80% 30%,
+      rgba(6, 182, 212, 0.1),
+      transparent),
+    linear-gradient(rgba(99, 102, 241, 0.08) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
+      rgba(99, 102, 241, 0.08) 1px,
+      transparent 1px);
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    40px 40px,
+    40px 40px;
+}
+
+/* =========================================================
+   KEYFRAME ANIMATIONS
+   ========================================================= */
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes ambient-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.2s linear infinite;
+}
+
+.animate-ambient-float {
+  animation: ambient-float 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .console-panel {
+    @apply p-4;
+  }
+}
+
+@media (max-width: 640px) {
+  .console-panel {
+    @apply p-4 rounded-xl;
+  }
+
+  .risk-gauge-panel {
+    @apply p-4;
+  }
+
+  .network-intel-panel {
+    @apply p-3;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-pulse-soft,
+  .animate-dash-flow,
+  .animate-ambient-float,
+  .animate-glow-pulse {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   SVG & SCANNING SAFETY
+   ========================================================= */
+
+svg {
+  max-width: 100%;
+}
+
+.network-intel-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.8);
+  outline-offset: 2px;
+}
+
+@keyframes scan-network {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(550%);
+  }
+}
+
+.animate-scan-network {
+  animation: scan-network 2.8s linear infinite;
+}

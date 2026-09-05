@@ -1,4 +1,3 @@
-// src/components/ResultPanel.jsx
 import React, { useEffect, useRef } from 'react';
 import DecisionBanner from './DecisionBanner';
 import EvidencePanel from './EvidencePanel';
@@ -7,93 +6,114 @@ import ExplanationPanel from './ExplanationPanel';
 import AuditPanel from './AuditPanel';
 import RiskScore from './RiskScore';
 import NetworkVisualization from './NetworkVisualization';
-import { animatePanelIn } from '../utils/animations';
+import { createInvestigationTimeline } from '../utils/animations';
 
-export default function ResultPanel({ result }) {
-  const panelRef = useRef(null);
+export default function ResultPanel({ result, transaction }) {
+  const completeRef = useRef(null);
+  const bannerRef = useRef(null);
+  const gaugeRef = useRef(null);
+  const networkRef = useRef(null);
+  const signalsRef = useRef(null);
+  const evidenceRef = useRef(null);
+  const explanationRef = useRef(null);
+  const auditRef = useRef(null);
+  const timelineRef = useRef(null);
 
   useEffect(() => {
-    if (panelRef.current) {
-      animatePanelIn(panelRef.current);
-    }
+    timelineRef.current = createInvestigationTimeline({
+      complete: completeRef.current,
+      banner: bannerRef.current,
+      gauge: gaugeRef.current,
+      network: networkRef.current,
+      signals: signalsRef.current,
+      evidence: evidenceRef.current,
+      explanation: explanationRef.current,
+      audit: auditRef.current,
+    });
+    return () => { try { timelineRef.current?.pause?.(); } catch {} };
   }, [result]);
 
   if (!result) return null;
+
   const {
-    transaction_id,
-    risk_score,
-    risk_level,
-    recommended_action,
-    model_probability,
-    confidence,
-    key_signals,
-    evidence,
-    guardrail,
-    explanation,
-    engine_version,
-    summary,
+    transaction_id, risk_score, risk_level, recommended_action,
+    model_probability, confidence, key_signals, evidence,
+    guardrail, explanation, engine_version,
   } = result;
 
   return (
-    <div ref={panelRef} className="bg-gray-800/80 backdrop-blur rounded-xl border border-gray-700/60 p-6 shadow-xl space-y-5">
-      <div className="flex items-center justify-between border-b border-gray-700/60 pb-3">
-        <h2 className="text-xl font-bold text-gray-100 flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+    <div className="space-y-6">
+      <div ref={completeRef} className="flex items-center justify-between p-3 rounded-xl border border-emerald-500/35 bg-gradient-to-r from-emerald-950/60 to-slate-950/80 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+        <div className="flex items-center gap-2.5">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-soft shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 font-mono">Analysis Complete</span>
+        </div>
+        <span className="text-[10px] text-gray-400 font-mono">INVESTIGATION RESULTS READY</span>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-gray-100 flex items-center gap-2 font-mono">
+          <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse-soft" />
           Risk Assessment Decision
         </h2>
-        {engine_version && (
-          <span className="text-xs font-mono text-gray-400 bg-gray-900/60 px-2.5 py-1 rounded">
-            Engine {engine_version}
-          </span>
-        )}
-      </div>
-
-      <DecisionBanner riskLevel={risk_level} action={recommended_action} />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <RiskScore riskScore={risk_score} riskLevel={risk_level} />
-        <div className="bg-gray-900/60 p-4 rounded-lg border border-gray-700/40 flex flex-col justify-center">
-          <span className="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Network Topology & Signals</span>
-          <NetworkVisualization evidence={evidence} />
+        <div className="flex items-center gap-2">
+          {transaction_id && (
+            <span className="text-xs font-mono text-cyan-300 bg-slate-900/80 px-2.5 py-1 rounded border border-indigo-500/20 font-bold">
+              {transaction_id}
+            </span>
+          )}
+          {engine_version && (
+            <span className="text-xs font-mono text-gray-400 bg-gray-900/60 px-2.5 py-1 rounded border border-gray-700/40">
+              Engine {String(engine_version).startsWith('v') ? engine_version : `v${engine_version}`}
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-gray-900/40 p-4 rounded-lg border border-gray-700/30 text-sm">
-        <div>
-          <div className="text-xs text-gray-400 uppercase tracking-wide">Transaction ID</div>
-          <div className="font-mono text-gray-200 mt-0.5 truncate" title={transaction_id}>{transaction_id}</div>
-        </div>
-        {model_probability !== undefined && (
-          <div>
-            <div className="text-xs text-gray-400 uppercase tracking-wide">Model Probability</div>
-            <div className="font-semibold text-gray-200 mt-0.5">{(model_probability * 100).toFixed(1)}%</div>
-          </div>
-        )}
-        {confidence !== undefined && (
-          <div>
-            <div className="text-xs text-gray-400 uppercase tracking-wide">Confidence</div>
-            <div className="font-semibold text-gray-200 mt-0.5">{(confidence * 100).toFixed(1)}%</div>
-          </div>
-        )}
+      <div ref={bannerRef}>
+        <DecisionBanner riskLevel={risk_level} action={recommended_action} />
       </div>
 
-      {key_signals && key_signals.length > 0 && (
-        <NetworkSignals signals={key_signals} />
-      )}
-      {evidence && (
-        <EvidencePanel evidence={evidence} />
-      )}
-      {explanation && (
-        <ExplanationPanel explanation={explanation} />
-      )}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div ref={gaugeRef} className="lg:col-span-5">
+          <RiskScore
+            riskScore={risk_score}
+            riskLevel={risk_level}
+            action={recommended_action}
+            modelProbability={model_probability}
+            confidence={confidence}
+            evidence={evidence}
+          />
+        </div>
+        <div ref={networkRef} className="lg:col-span-7">
+          <NetworkVisualization evidence={evidence} transaction={transaction} riskLevel={risk_level} />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div ref={signalsRef}>
+          <NetworkSignals signals={key_signals} />
+        </div>
+        <div ref={evidenceRef}>
+          <EvidencePanel evidence={evidence} />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5">
+        <div ref={explanationRef}>
+          <ExplanationPanel explanation={explanation} />
+        </div>
+      </div>
+
       {guardrail && (
-        <div className="p-3 border-l-4 border-cyan-500 bg-cyan-950/40 rounded-r-lg text-sm text-cyan-200">
-          <strong className="text-cyan-400">Deterministic Guardrail:</strong> {guardrail}
+        <div className="p-3.5 rounded-xl border border-cyan-500/30 bg-cyan-950/30 text-xs font-mono text-cyan-200">
+          <strong className="text-cyan-400 font-bold">Deterministic Guardrail:</strong> {guardrail}
         </div>
       )}
-      {/* Traceability panel */}
-      <AuditPanel data={result} />
+
+      <div ref={auditRef}>
+        <AuditPanel data={result} requestPayload={transaction} />
+      </div>
     </div>
   );
 }
-

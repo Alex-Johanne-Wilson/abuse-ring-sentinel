@@ -1,49 +1,43 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environments
-.env
-.venv
+.venv/
 venv/
-ENV/
+env/
 
-# Testing & Caching
-.pytest_cache/
-.coverage
-htmlcov/
+# Environment / secrets
+.env
+.env.*
+!.env.example
 
-# Node & Frontend
+# Node
 node_modules/
 frontend/node_modules/
 frontend/dist/
-frontend/.vite/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
-# IDE & OS
+# IDE
 .vscode/
 .idea/
+
+# OS
 .DS_Store
 Thumbs.db
+
+# Temporary files
+tmp/
+
+# Logs
+*.log
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend backup/extracted copies
+abuse-ring-sentinel-frontend-updated/
+abuse-ring-sentinel-frontend-updated.zip
+frontend - Copy/
+frontend - Copy.zip
